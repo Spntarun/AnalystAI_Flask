@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyst AI - Intelligent Data Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i data-lucide="brain-circuit"></i> Analyst AI
+            </div>
+
+            <div class="upload-zone" id="drop-zone">
+                <input type="file" id="file-input" accept=".csv" style="display: none;">
+                <i data-lucide="upload-cloud" size="32" style="margin-bottom:10px; color: var(--secondary-color);"></i>
+                <p>Drag & Drop CSV or Click to Upload</p>
+            </div>
+            <div class="file-info" id="file-info">
+                <i data-lucide="file-check" size="16"></i> <span id="filename"></span>
+            </div>
+
+            <div style="margin-top: auto; font-size: 0.8rem; color: var(--text-muted);">
+                <h4>Agent Status</h4>
+                <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <div style="width:8px; height:8px; background:#00ff88; border-radius:50%"></div> Data Lake
+                        (Ready)
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <div style="width:8px; height:8px; background:#00ff88; border-radius:50%"></div> Query Engine
+                        (Ready)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2>Data Insight Assistant</h2>
+                <div style="display:flex; gap:10px;">
+                    <button id="clear-chat"
+                        style="background:transparent; border:none; color:var(--text-muted); cursor:pointer;">
+                        <i data-lucide="trash-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot">
+                    Hello! Please upload a CSV file to get started. I can analyze your data and provide executive
+                    insights.
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="user-input" placeholder="Ask a business question about your data..." disabled>
+                <button class="send-btn" id="send-btn" disabled>
+                    <i data-lucide="send"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

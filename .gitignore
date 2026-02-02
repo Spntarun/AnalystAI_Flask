@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+uploads/
+static/plots/
+.DS_Store
+venv/
+node_modules/
+Sales Dataset/
+.idea/
+.vscode/
